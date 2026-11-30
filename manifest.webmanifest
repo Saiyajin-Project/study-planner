@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Study Planner — Iraqi Equivalency Exam",
+  "short_name": "Study Planner",
+  "description": "Study planner, lecture summaries, flashcards and past-exam questions for the Iraqi medical equivalency exam. Works offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#f7f3ec",
+  "theme_color": "#2f7d73",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

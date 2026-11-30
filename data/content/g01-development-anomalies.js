@@ -1,0 +1,113 @@
+STUDY_CONTENT.add({
+units: ['2592001a97', 'a80807367f'],
+title: 'Development & congenital abnormalities of the genital tract',
+verified: '2026-11-28',
+guidelines: ['ESHRE/ESGE classification', 'ASRM MAC 2021', 'ACOG CO 728 (Müllerian agenesis)', 'TRUST trial 2021'],
+sources: [
+  'Lecture: Normal and Abnormal Development of the Genital Tract (Lec. 2)',
+  'Lecture slides: Congenital Abnormalities of Female Reproductive Organs (Note)',
+  'Dewhurst\'s Textbook of Obstetrics & Gynaecology, 9th ed.; Ten Teachers Gynaecology, 21st ed.',
+  'ESHRE/ESGE classification of female genital tract congenital anomalies (Grimbizis et al., Hum Reprod 2013); ASRM Müllerian Anomalies Classification 2021',
+  'Rikken et al., TRUST randomised trial of septum resection, Hum Reprod 2021',
+  'ACOG Committee Opinion 728: Müllerian agenesis (2018)'
+],
+summary: [
+ { h: 'Sex determination & duct development', points: [
+   'Genetic sex is set at fertilisation; <b>SRY</b> (Yp11.3) makes the bipotential gonad become a testis. SRY mutation/deletion in a 46,XY individual causes <b>complete gonadal dysgenesis (Swyer syndrome)</b>: female phenotype with streak gonads.',
+   'The testis makes <b>AMH/MIS</b> (Sertoli cells), which regresses the Müllerian ducts, and <b>testosterone</b> (Leydig cells), which keeps the Wolffian ducts. <b>DHT</b> (5α-reductase) masculinises the external genitalia.',
+   'Without a testis, the Wolffian ducts regress and the Müllerian ducts develop, giving female internal and external genitalia whether or not ovaries are present.',
+   'Müllerian ducts: unfused cranial parts become the <b>tubes</b>; fused caudal parts become the <b>uterus, cervix and upper vagina</b>. The lower vagina comes from the <b>urogenital sinus</b> (sinovaginal bulbs).',
+   'External genitalia: genital tubercle → clitoris (penis); urethral/genital folds → labia minora (penile urethra); labioscrotal swellings → labia majora (scrotum).',
+   'Genital and urinary tracts arise together from <b>intermediate mesoderm</b>, so <b>renal anomalies accompany Müllerian anomalies</b> (≈ 25–40% in MRKH). Always do a renal ultrasound.'
+ ]},
+ { h: 'Müllerian agenesis (MRKH) vs androgen insensitivity', points: [
+   '<b>MRKH syndrome</b>: 46,XX, normal ovaries, so normal breasts and <b>normal pubic hair</b>; absent or rudimentary uterus and absent upper vagina (short blind vaginal dimple). Presents with <b>primary amenorrhoea</b> at 12–16 years. No gonadal tumour risk.',
+   '<b>Complete androgen insensitivity syndrome (CAIS)</b>: 46,XY, testes (often inguinal), normal breasts (from aromatised testosterone), <b>scanty or absent pubic and axillary hair</b>, blind vagina, no uterus (AMH acted). Testosterone is in the male range. Gonadectomy is advised because of malignancy risk (timing is now often after puberty).',
+   'Investigations for an absent vagina: <b>karyotype</b>, pelvic ultrasound/MRI, renal ultrasound, hormones (FSH, LH, oestradiol, testosterone).',
+   '<span class="tag new">NEW</span> Management: psychological support first; then a neovagina. <b>Vaginal dilator therapy is first-line</b> (success ≈ 80–90% with motivation); vaginoplasty (e.g. Vecchietti, Davydov, McIndoe) if dilators fail. Fertility: IVF with a gestational surrogate, or <b>uterine transplantation</b> (live births since 2014).'
+ ]},
+ { h: 'Uterine fusion and resorption anomalies', points: [
+   '<span class="tag new">NEW</span> Classification: ESHRE/ESGE 2013 (U0 normal, U1 dysmorphic, U2 septate, U3 bicorporeal (bicornuate/didelphys), U4 hemi-uterus (unicornuate), U5 aplastic, U6 unclassified) or ASRM MAC 2021. Diagnose with <b>3D ultrasound</b> (or MRI) showing both the cavity and the external fundal contour.',
+   '<b>Arcuate</b>: minor fundal indentation; usually no clinical effect.',
+   '<b>Septate uterus</b> (failure of septum resorption; normal external fundus): the most common major anomaly and the one most linked to <b>miscarriage and malpresentation</b> (poorest reproductive outcome). <span class="tag new">NEW</span> The TRUST randomised trial (2021) found hysteroscopic septum resection does <b>not</b> improve live birth; ESHRE/RCOG do not recommend routine resection.',
+   '<b>Bicornuate</b> (partial fusion failure; fundal indentation): malpresentation (persistent transverse lie, breech), preterm birth, miscarriage. Vaginal delivery is often possible; many deliver by caesarean for malpresentation.',
+   '<b>Didelphys</b> (complete failure of fusion: two uteri, two cervices, often a longitudinal vaginal septum). Better outcome than septate; the non-pregnant horn may obstruct labour.',
+   '<b>Unicornuate with rudimentary horn</b>: pregnancy in a non-communicating horn ruptures at about 12–20 weeks with catastrophic bleeding (amenorrhoea measured in months, not weeks). A functional non-communicating horn causes dysmenorrhoea and endometriosis and should be <b>excised</b>.'
+ ]},
+ { h: 'Vaginal & outflow anomalies', points: [
+   '<b>Imperforate hymen / low transverse membrane → haematocolpos</b>: girl aged 13–15 with normal secondary sex characteristics, <b>primary amenorrhoea, cyclical lower abdominal pain</b>, sometimes <b>urinary retention</b>. Lower abdominal mass, bluish bulging membrane at the introitus, mass on rectal examination. Treatment: <b>cruciate/elliptical incision and excision</b> with drainage. Retrograde menstruation can cause endometriosis.',
+   'Higher <b>transverse vaginal septum</b> (no bulging bluish membrane, thick septum): needs resection with end-to-end anastomosis or partial vaginoplasty. Cervical agenesis is rare and difficult; hysterectomy was the traditional treatment, but reconstruction is now attempted in specialist centres.',
+   '<b>Longitudinal vaginal septum</b>: dyspareunia, problems inserting tampons, obstruction or tears in labour. Excise it when found (before or during pregnancy, or at delivery). Obstructed hemivagina with ipsilateral renal agenesis = <b>OHVIRA (Herlyn–Werner–Wunderlich)</b>.',
+   '<b>Wolffian remnants</b>: Gartner\'s duct cysts (lateral vaginal wall; dyspareunia) and paraovarian/broad-ligament cysts (can twist and mimic ovarian torsion). Both shell out easily (enucleation).'
+ ]}
+],
+updates: [
+ { text: '<b>"No treatment is possible for absence of the uterus" is outdated.</b> <b>Uterine transplantation</b> has produced many live births since the first in Sweden (2014) and is offered in specialist centres; gestational surrogacy with the patient\'s own eggs is the other option.', ref: 'Brännström et al., Lancet 2015; ACOG CO 728 (2018)' },
+ { text: '<b>Septate uterus:</b> the lecture implies the septum should be removed. The <b>TRUST randomised trial (Hum Reprod 2021)</b> found that hysteroscopic septum resection did <b>not</b> improve live birth or reduce miscarriage/preterm birth, and ESHRE/RCOG do not recommend routine resection outside research. ASRM still supports resection in selected women. Expect "septate = worst reproductive outcome" in exams, and know the evidence is now uncertain.', ref: 'Rikken et al., Hum Reprod 2021; ESHRE RPL guideline' },
+ { text: '<b>DAX1 is not "the ovary-determining gene".</b> Ovarian development is an active pathway involving <b>WNT4, RSPO1 and FOXL2</b>; DAX1 duplication causes dosage-sensitive sex reversal in XY individuals. The key exam fact is unchanged: SRY → testis; no SRY → ovary.', ref: 'Langman\'s Medical Embryology; Dewhurst 9th ed.' },
+ { text: '<b>MRKH vaginal agenesis:</b> current guidelines make <b>dilator therapy first-line</b> (non-surgical, high success when motivated); surgery is reserved for failure. The lecture lists dilators and vaginoplasty as equal options.', ref: 'ACOG Committee Opinion 728 (2018)' },
+ { text: '<b>Bicornuate uterus:</b> the slide note "can get pregnant but cannot deliver vaginally" is an overstatement. Many women deliver vaginally; the risk is malpresentation and preterm birth.', ref: 'Ten Teachers Gynaecology 21st ed.' },
+ { text: '<b>Renal imaging:</b> intravenous urography is now rarely used; renal ultrasound, then MRI if needed.', ref: 'Current practice (Dewhurst 9th ed.)' }
+],
+flashcards: [
+ { q: 'Gene that makes the bipotential gonad a testis, and its location?', a: 'SRY, on the short arm of Y (Yp11.3).' },
+ { q: 'Two hormones from the fetal testis and their effects?', a: 'AMH (Sertoli) regresses Müllerian ducts; testosterone (Leydig) maintains Wolffian ducts (DHT masculinises external genitalia).' },
+ { q: 'Müllerian duct derivatives?', a: 'Fallopian tubes, uterus, cervix, upper vagina.' },
+ { q: 'Origin of the lower vagina?', a: 'Urogenital sinus (sinovaginal bulbs).' },
+ { q: 'Female derivatives of the genital tubercle, folds and swellings?', a: 'Clitoris; labia minora; labia majora.' },
+ { q: 'Why scan the kidneys in Müllerian anomalies?', a: 'Both tracts come from intermediate mesoderm; renal anomalies (e.g. unilateral agenesis) occur in about 25–40%.' },
+ { q: 'MRKH: karyotype, ovaries, pubic hair, uterus?', a: '46,XX; normal ovaries; normal pubic hair and breasts; absent/rudimentary uterus and upper vagina.' },
+ { q: 'CAIS: karyotype, gonads, pubic hair?', a: '46,XY; testes; scanty/absent pubic and axillary hair; breasts present; no uterus.' },
+ { q: 'Key clinical sign distinguishing MRKH from CAIS?', a: 'Pubic/axillary hair: normal in MRKH, scanty or absent in CAIS (confirm with karyotype and testosterone).' },
+ { q: 'First-line treatment to create a vagina in MRKH?', a: 'Graduated vaginal dilators (surgery if this fails).', ref: 'ACOG CO 728' },
+ { q: 'Fertility options in MRKH?', a: 'IVF with a gestational surrogate, or uterine transplantation.' },
+ { q: 'Which uterine anomaly is most associated with recurrent miscarriage?', a: 'Septate uterus.' },
+ { q: 'Septate vs bicornuate: how to tell apart?', a: 'External fundal contour: normal (flat/convex) in septate, indented in bicornuate (3D US or MRI).' },
+ { q: 'Does hysteroscopic septum resection improve live birth (TRUST 2021)?', a: 'No significant improvement; routine resection is no longer recommended by ESHRE/RCOG.' },
+ { q: 'Uterus didelphys?', a: 'Complete failure of Müllerian fusion: two uteri, two cervices, often a longitudinal vaginal septum.' },
+ { q: 'Danger of pregnancy in a non-communicating rudimentary horn?', a: 'Rupture at around 12–20 weeks with massive haemorrhage; the horn should be excised.' },
+ { q: 'Classic presentation of haematocolpos?', a: 'Teen with normal puberty, primary amenorrhoea, cyclical pelvic pain ± urinary retention, bluish bulging membrane.' },
+ { q: 'Treatment of imperforate hymen?', a: 'Cruciate/elliptical incision and excision of the membrane with drainage of the retained blood.' },
+ { q: 'Long-term complication of untreated outflow obstruction?', a: 'Endometriosis (retrograde menstruation) and haematometra/haematosalpinx.' },
+ { q: 'Why excise a longitudinal vaginal septum?', a: 'Dyspareunia and risk of obstruction or severe tears at vaginal delivery.' },
+ { q: 'OHVIRA (Herlyn–Werner–Wunderlich) triad?', a: 'Uterus didelphys, obstructed hemivagina, ipsilateral renal agenesis.' },
+ { q: 'Origin of Gartner\'s duct cyst and paraovarian cyst?', a: 'Mesonephric (Wolffian) duct remnants.' },
+ { q: 'Modern classification systems for uterine anomalies?', a: 'ESHRE/ESGE 2013 (U0–U6) and ASRM MAC 2021.' }
+],
+mcqs: [
+ { q: 'A 16-year-old has primary amenorrhoea. Breasts and pubic hair are fully developed. Examination shows a short blind-ending vagina; ultrasound shows normal ovaries and no uterus. The karyotype is most likely:',
+   options: ['46,XY', '46,XX', '45,X', '47,XXY'], answer: 1,
+   explain: ['46,XY with a blind vagina suggests CAIS, but then pubic hair would be scanty and the gonads would be testes, not ovaries.',
+     'Correct: MRKH (Müllerian agenesis) with normal ovarian function, normal secondary sexual characteristics and normal pubic hair.',
+     'Turner syndrome causes streak gonads and absent breast development (unless spontaneous puberty), with a normal uterus.',
+     'Klinefelter syndrome is a male phenotype.'],
+   point: 'Normal breasts + normal pubic hair + absent uterus = MRKH; normal breasts + scanty pubic hair + absent uterus = CAIS.', ref: 'Ten Teachers Gynaecology 21st ed.' },
+ { q: 'A 17-year-old with primary amenorrhoea has well-developed breasts, very scanty pubic and axillary hair, a blind vagina and bilateral inguinal masses. The most important next investigation is:',
+   options: ['Serum prolactin', 'Karyotype', 'Thyroid function', 'Hysterosalpingogram'], answer: 1,
+   explain: ['Prolactin is not the key test when the anatomy is abnormal.', 'Karyotype confirms 46,XY (androgen insensitivity). Testosterone will be in the male range; the inguinal masses are testes, which carry malignancy risk.', 'Thyroid disease does not cause this picture.', 'There is no uterus to study.'] },
+ { q: 'A 14-year-old girl has cyclical lower abdominal pain for 4 months, no periods, and acute urinary retention. Secondary sexual characteristics are normal. A tense bluish bulge is seen at the introitus. Treatment is:',
+   options: ['Combined oral contraceptive pill', 'Cruciate incision and excision of the membrane with drainage', 'Hysterectomy', 'Vaginal dilators'], answer: 1,
+   explain: ['Hormonal suppression does not relieve the obstruction.', 'Correct: imperforate hymen with haematocolpos; incise and excise the membrane to drain the old blood.', 'Hysterectomy is never indicated for an imperforate hymen.', 'Dilators are for vaginal agenesis, not an imperforate membrane.'] },
+ { q: 'The uterine anomaly with the worst reproductive outcome (highest miscarriage rate) is classically the:',
+   options: ['Arcuate uterus', 'Septate uterus', 'Uterus didelphys', 'Bicornuate uterus'], answer: 1,
+   explain: ['Arcuate uterus has little effect on reproduction.', 'Correct: the septum is poorly vascularised, so implantation on it is associated with miscarriage (note: TRUST 2021 found resection does not improve outcomes).', 'Didelphys has a relatively good reproductive prognosis.', 'Bicornuate uterus causes malpresentation and preterm birth but less miscarriage than septate.'] },
+ { q: 'A woman with a known uterine anomaly collapses with an acute abdomen at 15 weeks\' gestation. Ultrasound earlier showed the pregnancy lateral to the main uterine cavity. The most likely diagnosis is:',
+   options: ['Tubal ectopic pregnancy', 'Rupture of a rudimentary horn pregnancy', 'Placental abruption', 'Ovarian torsion'], answer: 1,
+   explain: ['Tubal ectopics usually rupture at 6–8 weeks.', 'Correct: a non-communicating rudimentary horn can accommodate a pregnancy into the second trimester before rupturing, with profound haemorrhage.', 'Abruption occurs after 20 weeks and presents differently.', 'Torsion causes pain but not haemoperitoneum with shock.'] },
+ { q: 'Which investigation must be done in every girl with a congenital vaginal or uterine anomaly?',
+   options: ['Renal ultrasound', 'Echocardiography', 'Skull X-ray', 'Bone age'], answer: 0,
+   explain: ['Correct: common origin from intermediate mesoderm means a high rate of renal anomalies (agenesis, ectopic kidney).', 'Cardiac anomalies are not specifically associated (except in Turner syndrome).', 'Not indicated.', 'Bone age is used in delayed puberty, not in structural anomalies.'] },
+ { q: 'First-line management to create a functional vagina in MRKH syndrome is:',
+   options: ['McIndoe vaginoplasty', 'Graduated vaginal dilators', 'Uterine transplantation', 'Oestrogen cream alone'], answer: 1,
+   explain: ['Surgery is second-line (if dilator therapy fails or is not possible).', 'Correct: non-surgical dilation is recommended first (ACOG CO 728), with high success in motivated patients.', 'Uterine transplantation addresses fertility, not vaginal agenesis.', 'Oestrogen alone does not create a vagina; ovarian function is already normal.'] },
+ { q: 'A 24-year-old has dyspareunia and difficulty inserting tampons. Examination shows a midline sagittal fold dividing the vagina. Imaging shows two uteri and two cervices, and the left kidney is absent. The syndrome is:',
+   options: ['MRKH', 'OHVIRA (Herlyn–Werner–Wunderlich)', 'Turner', 'Asherman'], answer: 1,
+   explain: ['MRKH has no uterus.', 'Correct: didelphys with an (often obstructed) hemivagina and ipsilateral renal agenesis.', 'Turner syndrome is a chromosomal cause of gonadal failure.', 'Asherman syndrome is intrauterine adhesions after curettage.'] },
+ { q: 'In the male embryo, regression of the Müllerian ducts is caused by:',
+   options: ['Testosterone', 'Dihydrotestosterone', 'Anti-Müllerian hormone from Sertoli cells', 'Oestradiol'], answer: 2,
+   explain: ['Testosterone maintains the Wolffian ducts.', 'DHT masculinises the external genitalia and prostate.', 'Correct: AMH (MIS) from Sertoli cells causes Müllerian regression. This is why CAIS patients have no uterus.', 'Oestradiol does not regress Müllerian ducts.'] },
+ { q: 'A paraovarian cyst is derived from:',
+   options: ['Müllerian duct', 'Mesonephric (Wolffian) duct/tubules', 'Urogenital sinus', 'Germinal epithelium of the ovary'], answer: 1,
+   explain: ['Müllerian remnants include the hydatid of Morgagni (appendix vesiculosa).', 'Correct: epoophoron and paroophoron remnants in the broad ligament form paraovarian cysts; they can twist and mimic ovarian torsion.', 'The urogenital sinus forms the lower vagina.', 'Germinal epithelium gives rise to epithelial ovarian tumours, not paraovarian cysts.'] }
+]
+});

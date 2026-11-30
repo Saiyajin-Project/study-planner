@@ -1,0 +1,38 @@
+(function () {
+  const T = [
+['1fbdfc585d','cls,cf,comp,mx','Haemorrhoids: grading, clinical features, complications and treatment'],
+['5b2985bbe0','path,cls','Macroscopic types of rectal tumour and Dukes\' classification of rectal cancer'],
+['5b2985bbe0','path,cls','Pathology and staging of rectal carcinoma'],
+['1fbdfc585d','cls','Classify anorectal abscesses and write on the commonest one'],
+['0410157951','cause','Causes of bleeding per rectum'],
+['1fbdfc585d','cls,cf,mx,comp','Anorectal abscess: classification, clinical features, treatment and complications'],
+['1fbdfc585d','cls','Types of anorectal abscess'],
+['5b2985bbe0','cf','Clinical features of rectal carcinoma'],
+['5b2985bbe0','path,cls','Histopathology, spread, stages and grades of rectal carcinoma'],
+['5b2985bbe0','cf','Different clinical presentations of a 60-year-old with rectal carcinoma'],
+['1fbdfc585d','cls','Types of anorectal fistula'],
+['0410157951','cause,inv','Causes of bleeding per rectum and methods of investigation'],
+['6d9ef7e575','def','Pilonidal sinus: definition and sites'],
+['8908e869ee','cause','Causes of pelvic abscess'],
+['1fbdfc585d','mx','Methods of treating haemorrhoids'],
+['5b2985bbe0','cf','Important clinical findings in penetrating injury of the rectum'],
+['0410157951','inv','How to investigate a patient with free bleeding per rectum'],
+['1fbdfc585d','def','Short notes: low perianal fistula; faecal impaction'],
+['1fbdfc585d','mx','Management of piles'],
+['bfae728c0c','cls','Benign breast diseases'],
+['bfae728c0c','cause','Nipple discharge and nipple retraction'],
+['bfae728c0c','inv','Triple assessment of breast pathology'],
+['bfae728c0c','mx','Nipple discharge; management of bacterial mastitis'],
+['bfae728c0c','cf,inv,path','The three commonest breast lumps: clinical features, imaging and pathology'],
+['6439ca50c9','mx','Management of early breast cancer'],
+['bfae728c0c','def,cf','ANDI (aberrations of normal development and involution) of the breast'],
+['6439ca50c9','prog','Prognostic factors in breast cancer'],
+['6439ca50c9','cls,inv','TNM staging of breast cancer and methods of investigation'],
+['6439ca50c9','inv','Diagnostic methods for a breast mass in a 50-year-old woman'],
+['bfae728c0c','cf','Clinical presentation of ANDI'],
+['6439ca50c9','cf','Clinical features of a malignant breast lesion'],
+['f863e585c1','mx','Indications for radiotherapy in breast cancer'],
+['bfae728c0c','cls','Types of nipple secretion (discharge)']
+  ];
+  QBANK.add({ src: '015', file: 'Surgery_تصحيحات+_أسئلة_سنوات_طب_بغداد_.doc', label: 'Baghdad previous-years essays (anorectal, breast)', year: '', qs: T.map((r, i) => ({ n: i + 1, p: 1, t: 'essay', it: r[0], ask: r[1], q: r[2] })) });
+})();
