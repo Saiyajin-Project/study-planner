@@ -812,10 +812,11 @@ function vToday(m) {
     <div class="bar" style="margin-top:8px"><i style="width:${Math.round(ccp.done / ccp.total * 100)}%"></i></div><div class="small muted" style="margin-top:4px">${ccp.done} of ${ccp.total} lectures in this chapter done</div></div>` : ''}
   <div class="card">
     <div class="row" style="justify-content:space-between">
-      <div><b>How much time do you have today?</b><div class="small muted">Change it any time; the plan is rebuilt to fit.</div></div>
+      <div><b>How much time do you study per day?</b><div class="small muted">${capOnlyToday ? 'Changes <b>today only</b> (a one-off day).' : 'Changes <b>every day from today on</b>; the plan and the finish date update.'} Different hours per weekday: <a href="#" data-go="settings">Settings</a>.</div></div>
       <div class="row">
         ${[0, 60, 120, 180, 240, 360].map(v => `<button class="btn small ${p.cap === v ? 'primary' : ''}" data-cap="${v}">${v === 0 ? 'Not studying' : v / 60 + 'h'}</button>`).join('')}
         <input type="number" id="capIn" min="0" max="900" step="15" value="${p.cap}" style="width:80px"> <span class="small muted">min</span>
+        <label class="small"><input type="checkbox" id="capOnly" ${capOnlyToday ? 'checked' : ''}> only today</label>
       </div>
     </div>
   </div>
@@ -835,11 +836,25 @@ function vToday(m) {
   ${ms.missedDays ? `<p class="small muted">History: ${ms.missedTasks} task(s) on ${ms.missedDays} past day(s) were not completed and have been rescheduled automatically.</p>` : ''}`;
   m.querySelectorAll('[data-cap]').forEach(b => b.onclick = () => setCap(+b.dataset.cap));
   $('#capIn').onchange = e => setCap(Math.max(0, +e.target.value || 0));
+  $('#capOnly').onchange = e => { capOnlyToday = e.target.checked; render(); };
   $('#rebuild').onclick = e => { e.preventDefault(); todayPlan(true); render(); toast('Plan rebuilt'); };
   bindTaskRows(m, p.tasks); bindGo(m);
 }
 function avgCap() { return Math.round(S.settings.weekday.reduce((a, b) => a + b, 0) / 7); }
-function setCap(v) { dayRec(today()).cap = v; todayPlan(true); render(); }
+// Today-page study time: by default it becomes the time for every day from today on (weekly schedule + any
+// per-day changes from today onward are overwritten, not deleted, so a PC/tablet merge cannot bring old values back);
+// with "only today" ticked it is a one-off change for today.
+let capOnlyToday = false;
+function setCap(v) {
+  const t = today();
+  dayRec(t).cap = v;
+  if (!capOnlyToday) {
+    S.settings.weekday = S.settings.weekday.map(() => v);
+    for (const [date, rec] of Object.entries(S.days)) if (date > t && rec && 'cap' in rec) rec.cap = v;
+    toast(v ? `Study time set to ${v} min for every day` : 'Set to not studying for every day');
+  }
+  todayPlan(true); save(); render();
+}
 function fileBtn(it) { return it && it.files[0] && it.files[0].uri ?` <a class="btn small" href="${esc(it.files[0].uri)}" target="_blank">Open file${it.files.length > 1 ? 's (' + it.files.length + ')' : ''}</a>` : ''; }
 function taskRow(x) {
   const d = S.days[today()], done = !!d.done[x.k];

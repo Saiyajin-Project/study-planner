@@ -53,5 +53,8 @@ window.CONTENT_FILES = [
   'g05-endometriosis.js',
   'g05-pelvic-pain.js',
   'o05-hypertension.js',
-  'o05-eclampsia.js'
+  'o05-eclampsia.js',
+  'g06-vulva-vagina.js',
+  'g06-cervix-uterus.js',
+  'g06-pelvic-mass.js'
 ];
