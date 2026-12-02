@@ -113,6 +113,164 @@ const SYNC_BASE = (function () {
   if (/:47822$/.test(location.host)) return location.origin;
   return '';
 })();
+// USB cable: the PC helper forwards this port from the tablet (key required as well); tried before Wi-Fi
+const USB_BASE = (function () { const k = /^https?:\/\/[^\/]+(\/.+)$/.exec(SYNC_BASE); return window.STUDY_SYNC && k ? 'http://127.0.0.1:47824' + k[1] : ''; })();
+async function exchange(body, ms) {
+  let err;
+  for (const base of [USB_BASE, SYNC_BASE].filter(Boolean)) {
+    let c, t;
+    try {
+      if (!await isMyPC(base, Math.min(ms, 2500))) throw new Error('not my PC');
+      c = new AbortController(); t = setTimeout(() => c.abort(), ms);
+      const r = await fetch(base + '/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: c.signal });
+      if (!r.ok) throw new Error('sync ' + r.status);
+      const j = await r.json(); const ct = cloudToken(base).catch(() => {}); if (BG) await ct; return j;
+    } catch (e) { err = e; } finally { clearTimeout(t); }
+  }
+  throw err;
+}
+// ---------- encrypted cloud sync (tablet app): works away from home and with the PC off ----------
+const CLOUD = window.STUDY_CLOUD || null;        // { key, repo, api } injected into the tablet app only
+const BG = !!window.STUDY_BG || /[?&]bg=1/.test(location.search);
+const b64 = b => { let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(String(s).replace(/\s/g, '')), c => c.charCodeAt(0));
+const utf = s => new TextEncoder().encode(s);
+async function aesKey() { return crypto.subtle.importKey('raw', unb64(CLOUD.key), 'AES-GCM', false, ['encrypt', 'decrypt']); }
+async function sealTxt(txt, who) { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: utf(who) }, await aesKey(), utf(txt))), o = new Uint8Array(12 + c.length); o.set(iv); o.set(c, 12); return b64(o); }
+async function unsealTxt(s, who) { const d = unb64(s); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.subarray(0, 12), additionalData: utf(who) }, await aesKey(), d.subarray(12))); }
+async function timed(url, opt, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(url, Object.assign({ signal: c.signal, cache: 'no-store' }, opt)); return { status: r.status, ok: r.ok, body: await r.text() }; } finally { clearTimeout(t); } }
+// is this address really my PC? (nothing is sent to other networks' devices)
+async function isMyPC(base, ms) {
+  if (!CLOUD) return true;
+  const n = b64(crypto.getRandomValues(new Uint8Array(18))).replace(/[^a-z0-9]/gi, '');
+  const r = await timed(base.replace(/^(https?:\/\/[^\/]+).*/, '$1') + '/hello?n=' + n, {}, ms);
+  if (!r.ok) return false;
+  const k = await crypto.subtle.importKey('raw', unb64(CLOUD.key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const want = [...new Uint8Array(await crypto.subtle.sign('HMAC', k, utf('hello:' + n)))].map(x => x.toString(16).padStart(2, '0')).join('');
+  return JSON.parse(r.body).proof === want;
+}
+let cloudTok = '', cloudTokAt = 0, cloudSha = '', cloudSent = '', cloudBusy = null, cloudAt = 0;
+try { cloudTok = localStorage.getItem('iqeq_cloud') || ''; cloudSent = localStorage.getItem('iqeq_cloud_sent') || ''; } catch (e) {}
+async function cloudToken(base) {           // the token comes from the PC (encrypted), once and after it is renewed
+  if (!CLOUD || Date.now() - cloudTokAt < 600000) return;
+  const r = await timed(base + '/cloud', {}, 4000); if (!r.ok) return;
+  const j = JSON.parse(r.body); cloudTokAt = Date.now();
+  if (!j.t) { cloudTokAt = 0; return; }
+  const t = await unsealTxt(j.t, 'token');
+  if (t !== cloudTok) { cloudTok = t; localStorage.setItem('iqeq_cloud', t); if (!BG) cloudSync(15000); }
+}
+function ghFile(name) { return (CLOUD.api || 'https://api.github.com') + '/repos/' + CLOUD.repo + '/contents/' + name; }
+async function ghGet(name, ms) {
+  const r = await timed(ghFile(name), { headers: { Authorization: 'Bearer ' + cloudTok, Accept: 'application/vnd.github+json' } }, ms);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('cloud ' + r.status);
+  const j = JSON.parse(r.body); return { text: atob(j.content.replace(/\s/g, '')), sha: j.sha };
+}
+function cloudSync(ms, quiet) {
+  if (!CLOUD || !cloudTok) return Promise.resolve(false);
+  return cloudBusy || (cloudBusy = cloudOnce(ms, quiet).catch(e => { console.warn('cloud', e); return false; }).then(r => { cloudBusy = null; return r; }));
+}
+async function cloudOnce(ms, quiet) {
+  const f = await ghGet('pc.enc', ms);
+  if (f) {
+    const theirs = JSON.parse(await unsealTxt(f.text, 'pc'));
+    const mine = JSON.parse(localStorage.getItem(KEY) || 'null');      // read and merge in one go: nothing can be ticked in between
+    const m = mergeProgress(mine, theirs);
+    if (quiet) { S = m; normalise(); localStorage.setItem(KEY, JSON.stringify(S)); } else applyMerged(m);
+  }
+  const body = localStorage.getItem(KEY) || '';
+  const h = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', utf(body))));
+  if (body && h !== cloudSent && !quiet || body && BG && h !== cloudSent) {
+    if (!cloudSha) { const c = await ghGet('tablet.enc', ms); cloudSha = c ? c.sha : ''; }
+    const r = await timed(ghFile('tablet.enc'), { method: 'PUT', headers: { Authorization: 'Bearer ' + cloudTok, Accept: 'application/vnd.github+json' }, body: JSON.stringify(Object.assign({ message: 'sync', content: btoa(await sealTxt(body, 'tablet')) }, cloudSha ? { sha: cloudSha } : {})) }, ms);
+    if (!r.ok) { cloudSha = ''; throw new Error('cloud put ' + r.status); }
+    cloudSha = JSON.parse(r.body).content.sha; cloudSent = h; try { localStorage.setItem('iqeq_cloud_sent', h); } catch (e) {}
+  }
+  cloudAt = Date.now(); syncOk(); return true;
+}
+function syncOk() { syncOkAt = Date.now(); syncWhy = ''; try { localStorage.setItem('iqeq_sync_ok', syncOkAt); } catch (e) {} setSyncStat('ok'); syncBanner(); }
+// called by the tablet's background job (app closed or in the background)
+window.studySyncAll = async function () { let a = false, b = false; try { if (BG) { const m = await exchange(localStorage.getItem(KEY) || '{}', 6000); S = m; normalise(); localStorage.setItem(KEY, JSON.stringify(S)); a = true; syncOk(); } else await syncNow(); } catch (e) {} b = await cloudSync(20000, BG); if (window.StudyBg) StudyBg.done(!!(a || b)); };
+// same rules as merge_progress in eye_sync.py (cross-checked by tests)
+function mergeUnit(nv, ov) {
+  const days = {};
+  for (const src of [nv, ov]) {
+    const own = {};
+    for (const [d, r] of src.hist || []) (own[d] = own[d] || []).push(r);
+    for (const d of Object.keys(own)) if (own[d].length > (days[d] || []).length) days[d] = own[d];
+  }
+  const h = [];
+  for (const d of Object.keys(days).sort()) for (let r of days[d]) {
+    if (r === 'study' && h.length) { if (d === h[h.length - 1][0]) continue; r = 'good'; }
+    h.push([d, r]);
+  }
+  for (const src of [nv, ov]) if (JSON.stringify(h) === JSON.stringify(src.hist || [])) return src;
+  if (!h.length) return nv;
+  let step = 0, next = null;
+  for (const [d, r] of h) {
+    let ivl = 0;
+    if (r === 'study' || r === 'again') step = 0;
+    else if (r === 'good') step = Math.min(step + 1, STEPS.length - 1);
+    else if (r === 'easy') step = Math.min(step + 2, STEPS.length - 1);
+    else if (r === 'hard') ivl = Math.max(1, Math.floor(STEPS[step] * 0.6 + 0.5));
+    next = addDays(d, ivl || STEPS[step]);
+  }
+  return Object.assign({}, nv, { st: 'done', studied: h[0][0], step, next, hist: h });
+}
+function tidyPlan(rec, date, units, reviewMin) {
+  if (!rec.plan) return;
+  const done = rec.done = rec.done || {}, out = [], seen = new Set();
+  for (let t of rec.plan.tasks || []) {
+    const h = (units[t.id] || {}).hist || [];
+    if (t.type === 'new' && h.length && h[0][0] < date) {
+      const ticked = done[t.k] || h.slice(1).some(x => x[0] === date); delete done[t.k];
+      if (!ticked) continue;
+      t = Object.assign({}, t, { k: 'rev:' + t.id, type: 'rev', min: reviewMin, late: 0, carried: false }); done[t.k] = 1;
+    } else if (t.type === 'new' && h.length && h[0][0] === date) done[t.k] = 1;
+    else if (t.type === 'rev' && h.some(x => x[0] === date && x[1] !== 'study')) done[t.k] = 1;
+    if (!seen.has(t.k)) { seen.add(t.k); out.push(t); }
+  }
+  rec.plan.tasks = out;
+}
+function mergeProgress(a, b) {
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x), ts = x => +x._ts || 0;
+  if (!obj(a)) return obj(b) ? b : {};
+  if (!obj(b)) return a;
+  const cp = x => JSON.parse(JSON.stringify(x)), bn = ts(b) >= ts(a), r = cp(bn ? b : a), old = cp(bn ? a : b);
+  if (!obj(r.settings)) r.settings = old.settings || {};
+  const gt = (x, y) => { for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] > y[i]; return true; };
+  const card = (x, y) => { const key = c => [c.last || '', c.lapses || 0, c.reps || 0], w = Object.assign({}, gt(key(x), key(y)) ? x : y), f = [x, y].map(c => c.firstSeen).filter(Boolean).sort(); if (f.length) w.firstSeen = f[0]; return w; };
+  const mcq = (x, y) => gt([x.last || '', x.n || 0], [y.last || '', y.n || 0]) ? x : y;
+  for (const k of ['units', 'cards', 'mcq', 'notes', 'skip', 'read']) {
+    const rm = obj(r[k]) ? r[k] : {}, om = obj(old[k]) ? old[k] : {};
+    for (const key of Object.keys(om)) {
+      const ov = om[key], nv = rm[key], both = obj(nv) && obj(ov);
+      if (!(key in rm)) rm[key] = ov;
+      else if (k === 'cards' && both) rm[key] = card(nv, ov);
+      else if (k === 'units' && both) rm[key] = mergeUnit(nv, ov);
+      else if (k === 'mcq' && both) rm[key] = mcq(nv, ov);
+      else if (k === 'notes') rm[key] = String(nv).length >= String(ov).length ? nv : ov;
+      else if (k === 'read' && both) rm[key] = Object.assign({}, ov, nv);
+      else if (k === 'skip' || k === 'read') rm[key] = nv || ov;
+    }
+    r[k] = rm;
+  }
+  const rd = obj(r.days) ? r.days : {}, od = obj(old.days) ? old.days : {}, rmin = r.settings.reviewMin || 12;
+  for (const date of Object.keys(od)) {
+    const o = od[date], n = rd[date];
+    if (!obj(n)) { rd[date] = o; continue; }
+    if (!obj(o)) continue;
+    const nd = obj(n.done) ? n.done : {};
+    for (const k of Object.keys(o.done || {})) if (o.done[k] && !(k in nd)) nd[k] = o.done[k];
+    n.done = nd;
+    if (!n.plan) n.plan = o.plan === undefined ? null : o.plan;
+    else if (o.plan) { const have = new Set(n.plan.tasks.map(t => t.k)); n.plan.tasks = n.plan.tasks.concat(o.plan.tasks.filter(t => !have.has(t.k) && nd[t.k])); }
+    if (!('cap' in n) && 'cap' in o) n.cap = o.cap;
+  }
+  for (const date of Object.keys(rd).sort().slice(-2)) if (obj(rd[date])) tidyPlan(rd[date], date, r.units, rmin);
+  r.days = rd; r._ts = Math.max(ts(a), ts(b));
+  return r;
+}
 let syncStat = 'idle', syncPushT = 0, syncBusy = false, discovering = false, lastDiscover = 0;
 function setSyncStat(s) {
   syncStat = s;
@@ -127,16 +285,35 @@ async function syncNow() {
   if (!SYNC_BASE || syncBusy) return;
   syncBusy = true; setSyncStat('syncing');
   try {
-    const r = await fetch(SYNC_BASE + '/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: localStorage.getItem(KEY) || '{}' });
-    if (!r.ok) throw 0;
-    applyMerged(await r.json());
+    const sent = localStorage.getItem(KEY) || '{}', m = await exchange(sent, 12000);
+    if (localStorage.getItem(KEY) !== null && localStorage.getItem(KEY) !== sent) scheduleSync();   // something was ticked meanwhile: send it first, don't overwrite it
+    else applyMerged(m);
     setSyncStat('ok');
+    syncOkAt = Date.now(); syncWhy = ''; try { localStorage.setItem('iqeq_sync_ok', syncOkAt); } catch (e) {}
   } catch (e) {
-    setSyncStat('offline');
-    if (window.STUDY_SYNC && Date.now() - lastDiscover > 90000) { lastDiscover = Date.now(); discoverPC(); }
+    if (CLOUD && cloudTok && (Date.now() - cloudAt < 100000 || await cloudSync(15000))) { setSyncStat('ok'); return; }
+    setSyncStat('offline'); syncReason();
+    if (!CLOUD && window.STUDY_SYNC && Date.now() - lastDiscover > 90000) { lastDiscover = Date.now(); discoverPC(); }
   }
-  finally { syncBusy = false; }
+  finally { syncBusy = false; syncBanner(); }
 }
+// The tablet must never fall behind silently: say when it last synced and why it can't
+let syncOkAt = 0, syncWhy = '';
+try { syncOkAt = +localStorage.getItem('iqeq_sync_ok') || 0; } catch (e) {}
+async function syncReason() {
+  syncWhy = '';
+  if (!/^https?:/.test(SYNC_BASE)) return;
+  try { const c = new AbortController(); setTimeout(() => c.abort(), 2500); const r = await fetch(SYNC_BASE.replace(/^(https?:\/\/[^\/]+).*/, '$1') + '/hello', { signal: c.signal }); if (r.ok) syncWhy = 'refused'; } catch (e) {}
+  syncBanner();
+}
+function syncBannerHtml() {
+  if (!SYNC_BASE || LOCAL_SERVER || syncStat !== 'offline') return '';
+  const when = syncOkAt ? new Date(syncOkAt).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'never';
+  return syncWhy === 'refused'
+    ? `<div class="banner warn">⚠ <b>Your PC refused to sync</b> (last synced: ${when}). Connect the tablet to the PC by USB and run “Update tablet app.cmd”. Your work here is saved and will be merged.</div>`
+    : `<div class="banner ${Date.now() - syncOkAt > 12 * 3600e3 ? 'warn' : 'info'}">Not connected to the PC. Last synced: <b>${when}</b>. Tasks finished on the PC after that are not shown here yet. Your work is saved and will be merged automatically when there is a connection; a lecture you study twice counts as a revision.</div>`;
+}
+function syncBanner() { const el = document.getElementById('syncBanner'); if (el) el.innerHTML = syncBannerHtml(); }
 // If the PC's address changed (e.g. the router handed it a new IP), scan the Wi-Fi subnet for it.
 async function discoverPC() {
   if (discovering) return;
@@ -149,7 +326,7 @@ async function discoverPC() {
     const c = new AbortController(), t = setTimeout(() => c.abort(), 700);
     fetch(`${proto}${sub}.${i}:${port}/hello`, { signal: c.signal })
       .then(r => r.ok ? r.json() : null)
-      .then(j => { clearTimeout(t); res(j && j.app ? `${proto}${sub}.${i}:${port}${key}` : null); })
+      .then(async j => { clearTimeout(t); res(j && j.app && await isMyPC(`${proto}${sub}.${i}:${port}`, 2500) ? `${proto}${sub}.${i}:${port}${key}` : null); })
       .catch(() => { clearTimeout(t); res(null); });
   });
   try {
@@ -166,10 +343,15 @@ async function discoverPC() {
 }
 function applyMerged(m) {
   if (!m || typeof m !== 'object') return;
-  if (JSON.stringify(m) === localStorage.getItem(KEY)) return;     // nothing changed
+  if (JSON.stringify(m) === localStorage.getItem(KEY) && JSON.stringify(S) === localStorage.getItem(KEY)) return;     // nothing changed
   const ae = document.activeElement;                               // don't stomp a field being edited
   const editing = ae && (ae.tagName === 'TEXTAREA' || (ae.tagName === 'INPUT' && (ae.type === 'text' || ae.type === 'number')));
+  const t = today(), open = s => ((s && s.days && s.days[t] && s.days[t].plan || {}).tasks || []).filter(x => !(s.days[t].done || {})[x.k]).map(x => x.k);
+  const before = open(S), had = !!(S.days[t] && S.days[t].plan);
   S = m; normalise();
+  // today's plan was made without knowing the other device's work: make it again, finished tasks stay
+  const now = new Set(open(S)), dt = S.days[t] && S.days[t].done || {};
+  if (had && before.some(k => k.startsWith('new:') && !now.has(k) && !dt[k])) { todayPlan(true); scheduleSync(); }
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
   if (!editing && typeof render === 'function' && typeof view !== 'undefined') render();
 }
@@ -184,6 +366,7 @@ async function initialSync() {
   } catch (e) {}
   syncNow();
   setInterval(syncNow, 15000);
+  if (CLOUD) { cloudSync(15000); setInterval(() => cloudSync(15000), 60000); window.addEventListener('online', () => cloudSync(15000)); }
   window.addEventListener('focus', syncNow);
   window.addEventListener('online', syncNow);
 }
@@ -204,13 +387,14 @@ function moveToApp() {
     location.replace(APP_URL);   // the helper no longer accepts data from file:// pages
   }).catch(() => {});
 }
-let handoffT = 0;
-function save() {
-  S._ts = Date.now();                                    // sync tiebreak: whichever device changed last
+let handoffT = 0, cloudT = 0;
+function save(auto) {
+  if (!auto || !S._ts) S._ts = Date.now();                                    // sync tiebreak: whichever device changed last
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save progress in this browser. Export a backup in Settings.'); }
   if (typeof eyeSoon === 'function') eyeSoon();
   // browser version: keep a copy with the local helper so the installed program can take over the latest progress
   if (LOCAL_SERVER) { clearTimeout(handoffT); handoffT = setTimeout(() => fetch('/handoff', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: localStorage.getItem(KEY) }).catch(() => {}), 3000); }
+  if (CLOUD && !auto) { clearTimeout(cloudT); cloudT = setTimeout(() => cloudSync(15000), 10000); }
   scheduleSync();                                         // push to the PC and pull any changes back
 }
 if (LOCAL_SERVER) setTimeout(() => fetch('/ping').then(r => r.json()).then(j => { if (j.native) toast('Study Planner is installed as a program now — open it from the Start menu or desktop icon. This browser page is no longer needed.'); }).catch(() => {}), 2500);
@@ -218,7 +402,9 @@ if (LOCAL_SERVER) setTimeout(() => fetch('/ping').then(r => r.json()).then(j => 
 // ---------- scheduling: lecture revision (expanding intervals) ----------
 const STEPS = [1, 3, 7, 14, 30, 60, 120];
 function markStudied(id, date) {
-  const d = date || today();
+  const d = date || today(), was = S.units[id];
+  // studied again on a later day = a revision, never a fresh start
+  if (was && was.hist && was.hist.length && was.studied < d) { if (!was.hist.some(h => h[0] === d)) reviewUnit(id, 'good'); return; }
   S.units[id] = { st: 'done', studied: d, step: 0, next: addDays(d, STEPS[0]), hist: [[d, 'study']] };
   delete S.skip[id];
 }
@@ -411,7 +597,7 @@ function todayPlan(force) {
     const kept = d.plan ? d.plan.tasks.filter(x => d.done[x.k]) : [];
     const np = buildPlan(t);
     np.tasks = kept.concat(np.tasks.filter(x => !kept.some(k => k.k === x.k)));
-    d.plan = np; carryNote(d); save();
+    d.plan = np; carryNote(d); save(!force);
   }
   return d;
 }
@@ -619,6 +805,7 @@ function vToday(m) {
     <h1 style="margin-top:.3rem">${(h => h < 5 ? 'Late night study 🌙' : h < 12 ? 'Good morning ☀️' : h < 17 ? 'Good afternoon 🌤️' : 'Good evening 🌆')(new Date().getHours())}</h1>
     <div class="muted">${done === p.tasks.length && p.tasks.length ? 'Everything for today is done. Well done! 🎉' : p.cap === 0 ? 'Rest day. Recharge, and come back tomorrow.' : `You have <b>${p.tasks.length - done}</b> task(s) left today, about ${p.tasks.filter(x => !d.done[x.k]).reduce((a, x) => a + x.min, 0)} minutes.`}</div>
     <div class="bar" style="margin-top:.8rem"><i style="width:${p.tasks.length ? done / p.tasks.length * 100 : 0}%"></i></div></div>
+  <div id="syncBanner">${syncBannerHtml()}</div>
   ${banners}
   ${cc ? `<div class="card"><div class="row" style="justify-content:space-between"><div><span class="small muted">Current chapter · <bdi>${esc(cc.track)}</bdi></span><div style="font-size:17px;font-weight:600" dir="auto">${esc(cc.title)}</div></div>
     <a href="#" data-go="library" class="small">See full curriculum →</a></div>
@@ -1272,20 +1459,26 @@ window.STUDY_CONTENT = { add(pack) { for (const id of pack.units) CONTENT[id] = 
 window.QBANK = { add: f => { try { addQbank(f); } catch (e) { console.error('qbank', f && f.src, e); } }, answers: a => Object.assign(PQ_ANS, a) };
 load();
 const files = (window.CONTENT_FILES || []).map(f => 'data/content/' + f).concat((window.QBANK_FILES || []).map(f => 'data/qbank/' + f));
+if (BG) files.length = 0;      // background sync needs no lecture content
 let pending = files.length;
 const done = () => { if (--pending <= 0) start(); };
-function start() {
+async function start() {
+  if (BG) { await window.studySyncAll(); return; }
   clusterPast();
+  // get the other device's work before today's plan is made
+  if (SYNC_BASE && (Object.keys(S.days).length)) { try { const m = await exchange(JSON.stringify(S), 2500); if (m && m.days) { S = m; normalise(); localStorage.setItem(KEY, JSON.stringify(S)); } } catch (e) { await cloudSync(5000, true); } }
   window.STUDY_DEBUG = { PQ, PQ_ITEM, PQ_DUP, ITEM, CONTENT };
   const d = S.days[today()];
   // plans built before the curriculum existed (v1) or before content loaded are rebuilt once, keeping finished tasks
   if (d && d.plan && (!d.plan.curriculum || (!d.plan.contentAware && Object.keys(CONTENT).length))) todayPlan(true);
-  todayPlan(); S.days[today()].plan.contentAware = !!Object.keys(CONTENT).length; S.days[today()].plan.curriculum = 1; save();
+  todayPlan(); S.days[today()].plan.contentAware = !!Object.keys(CONTENT).length; S.days[today()].plan.curriculum = 1; save(true);   // automatic: must not count as a change newer than the other device's
   render();
   initialSync();
   eyeSync();
   setInterval(() => { if (S.days[today()] && S.days[today()].plan) eyeSync(); else { todayPlan(); if (view === 'today') render(); } }, 20000);
   window.addEventListener('focus', eyeSync);
+  // the background job may have fetched new work while this page was frozen
+  if (CLOUD) document.addEventListener('visibilitychange', () => { if (document.hidden) return; try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && JSON.stringify(x) !== JSON.stringify(S)) applyMerged(mergeProgress(S, x)); } catch (e) {} syncNow(); cloudSync(15000); });
 }
 if (!pending) start();
 else files.forEach(f => { const s = document.createElement('script'); s.src = f; s.onload = done; s.onerror = done; document.head.appendChild(s); });

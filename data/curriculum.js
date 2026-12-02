@@ -52,8 +52,7 @@ chapters: [
 { id: 's10', track: 'Surgery', title: 'Endocrine surgery', items: [
   { t: 'Thyroid gland (Part 1)', u: ['bed22e5b43'] },
   { t: 'Thyroid gland (Part 2)', u: ['a910db919d'] },
-  { t: 'Parathyroid & adrenal glands', u: ['38c161808d'] },
-  { t: 'Adrenal gland', u: ['44072a5e17'] } ]},
+  { t: 'Adrenal & parathyroid glands', u: ['38c161808d', '44072a5e17'] } ]},
 { id: 's11', track: 'Surgery', title: 'Breast', items: [
   { t: 'Diseases of the breast (Part 1)', u: ['bfae728c0c'] },
   { t: 'Diseases of the breast (Part 2)', u: ['6439ca50c9'] },
@@ -78,8 +77,7 @@ chapters: [
   { t: 'Liver surgery', u: ['e03d52e041'] },
   { t: 'Liver infections & hydatid cyst', u: ['4fdcf1e5dd', '43a9565182'] },
   { t: 'Portal hypertension', u: ['c23b26d5b4'] },
-  { t: 'Biliary system', u: ['22128e0b19'] },
-  { t: 'Gallbladder & biliary tree', u: ['82e645ca22'] },
+  { t: 'Gallbladder & biliary tree (biliary system)', u: ['82e645ca22', '22128e0b19'] },
   { t: 'The pancreas (Part 1)', u: ['346aff5050'] },
   { t: 'The pancreas (Part 2)', u: ['5ea4f5fa23'] },
   { t: 'The spleen', u: ['5c4d726943'] } ]},
@@ -151,7 +149,7 @@ chapters: [
   { t: 'Congenital CNS abnormalities', u: ['3bedb1949a'] } ]},
 { id: 's24', track: 'Surgery', title: 'Neurosurgery: spine', items: [
   { t: 'Cervical spondylosis', u: ['ec47094d99'] },
-  { t: 'Lumbar spinal canal stenosis', u: ['48f95f535d'] },
+  { t: 'Lumbar spinal stenosis & spinal infections', u: ['48f95f535d', 'c171ff23c1'] },
   { t: 'Spinal cord compression', u: ['570feb2bfb'] } ]},
 // ======================= SURGERY: ORTHOPAEDICS =======================
 { id: 's25', track: 'Surgery', title: 'Orthopaedics: fracture principles', items: [
@@ -201,7 +199,6 @@ chapters: [
   { t: 'The elbow & forearm', u: ['6e873c71fa'] },
   { t: 'The hand', u: ['943701db2a'] },
   { t: 'Diseases of the spine', u: ['b4061276a8'] },
-  { t: 'Spinal stenosis & spinal infections', u: ['c171ff23c1'] },
   { t: 'Osteonecrosis of the femoral head', u: ['aaaa3cad75'] } ]},
 { id: 's32', track: 'Surgery', title: 'Orthopaedics: arthritis, bone disease & procedures', items: [
   { t: 'Osteoarthritis', u: ['8196c92298'] },
@@ -240,23 +237,27 @@ chapters: [
   { t: 'Diagnosis of pregnancy', u: ['bec58373e4', 'ac41f1f98b'] },
   { t: 'Physiological changes in pregnancy', u: ['fa749e420e', '096e9c9c82'] },
   { t: 'Antenatal (antepartum) care', u: ['8cb94d28d0', '73abe49ede', '0175014da7'] },
-  { t: 'BP evaluation & obstetric abdominal examination (practical)', u: ['434addf49c', '8d142a2118'] },
+  { t: 'Obstetric & gynaecological examination, incl. BP & abdominal examination (practical)', u: ['434addf49c', '8d142a2118', '74fe8b45b7', '9ca2ee42de', 'd195336d48', 'f6cf87109a'] },
   { t: 'Maternal & child health (Parts 1 & 2)', u: ['eef855471c', '09b7ec3025'] } ]},
+{ id: 'oc1', track: 'Obstetrics & Gynaecology', title: 'Ob/Gyn clinical skills: history taking', items: [
+  { t: 'Obstetric history taking (practical)', u: ['0260217334', 'f06c9b7326', '85c9712f5d', '761751b030', '5b6db332d0', 'bbc319b010', '403031ae5c', '6e2651c547', '5dd6d9ff85', '6270a748b4'] },
+  { t: 'Gynaecological history taking & history sheets (practical)', u: ['7d799be3ff', '887dda2b41'] },
+  { t: 'History points in common Ob/Gyn cases', u: ['23db9fa5be'] } ]},
 { id: 'g02', track: 'Obstetrics & Gynaecology', title: 'Gynaecology: menstruation & its disorders', items: [
   { t: 'Physiology of menstruation', u: ['c43579d53d'] },
   { t: 'Amenorrhoea & oligomenorrhoea', u: ['03ca351efe', 'de8fefa667'] },
   { t: 'Polycystic ovary syndrome', u: ['933f6a319a'] },
   { t: 'Hirsutism & virilism', u: ['4443cdf764'] },
-  { t: 'Premenstrual syndrome', u: ['52324dce4c'] },
-  { t: 'Abnormal uterine bleeding', u: ['4a81fa4efa', '701aadacf4', '24be347ef9'] } ]},
+  { t: 'Premenstrual syndrome, PMDD, dysmenorrhoea & other cycle-related disorders', u: ['52324dce4c', '701aadacf4'] },
+  { t: 'Abnormal uterine bleeding', u: ['4a81fa4efa', '24be347ef9'] } ]},
 { id: 'o02', track: 'Obstetrics & Gynaecology', title: 'Obstetrics: normal labour & puerperium', items: [
   { t: 'Normal labour & delivery', u: ['9947f2bcb5', '74d71df7ab', '9d3c8d13e8'] },
+  { t: 'Partogram & monitoring the progress of labour (WHO partogram, practical)', u: ['5163b57ca3', '8db562a201', '624af2d770', '715e54399a', '05deca1299'] },
   { t: 'Fetal surveillance during labour & CTG', u: ['badb843217', 'de5682ef32', '931a9b2b7c'] },
   { t: 'The puerperium & postpartum assessment', u: ['856c9092ef', '316aeead87', 'f298231a78', '5b5e8f6818'] },
   { t: 'Episiotomy & female catheterisation (practical)', u: ['178c659afc', 'a8f4a029a8'] } ]},
 { id: 'g03', track: 'Obstetrics & Gynaecology', title: 'Gynaecology: menopause & hormone therapy', items: [
-  { t: 'Menopause', u: ['0f19933bf8'] },
-  { t: 'Hormone therapy', u: ['3869ccca50'] },
+  { t: 'Menopause & hormone therapy', u: ['0f19933bf8', '3869ccca50'] },
   { t: 'Post-menopausal bleeding', u: ['4777dd84a6'] } ]},
 { id: 'o03', track: 'Obstetrics & Gynaecology', title: 'Obstetrics: early pregnancy complications', items: [
   { t: 'Miscarriage', u: ['b40e87a771', '56483e484e'] },
@@ -265,32 +266,23 @@ chapters: [
   { t: 'Bleeding in early pregnancy: ectopic & abortion (practical)', u: ['b600b948b2', '3532872286', 'c3b8c00f53', 'cc35140166'] },
   { t: 'Gestational trophoblastic disease', u: ['97e19e034f', 'e10ba2a9c2'] } ]},
 { id: 'g04', track: 'Obstetrics & Gynaecology', title: 'Gynaecology: genital tract infections', items: [
-  { t: 'Lower genital tract infections', u: ['3a1f0b67a7'] },
-  { t: 'Genital tract infection', u: ['2561b3169f'] },
-  { t: 'GTI (Part 1)', u: ['1079b97ac2'] },
-  { t: 'GTI (Part 2)', u: ['9839744241'] },
-  { t: 'GTI (Part 3)', u: ['8a82a8c7ab'] },
-  { t: 'GTI (Part 4)', u: ['ec33cc78b5'] },
-  { t: 'Vaginal discharge & PID (practical)', u: ['1a72af67ab'] } ]},
+  { t: 'Lower genital tract infection & vaginal discharge (BV, candida, trichomonas)', u: ['3a1f0b67a7', '2561b3169f', '1079b97ac2', '9839744241'] },
+  { t: 'Cervicitis, chlamydia, gonorrhoea & PID (incl. practical)', u: ['8a82a8c7ab', '1a72af67ab'] },
+  { t: 'Genital ulcers, herpes, syphilis, HIV & warts', u: ['ec33cc78b5'] } ]},
 { id: 'o04', track: 'Obstetrics & Gynaecology', title: 'Obstetrics: haemorrhage & shock', items: [
-  { t: 'Obstetric haemorrhage (APH & PPH)', u: ['5e62fb2ed5', 'a17367264e'] },
-  { t: 'Antepartum haemorrhage (practical)', u: ['942a54c597', 'f8ac05b005'] },
-  { t: 'Management of postpartum haemorrhage', u: ['4c393f2d63', '42d5395314'] },
+  { t: 'Obstetric haemorrhage: APH & PPH (lecture, notes & practical)', u: ['5e62fb2ed5', 'a17367264e', '942a54c597', 'f8ac05b005', '4c393f2d63', '42d5395314'] },
   { t: 'Shock in obstetrics & septic shock', u: ['f21900aeba', 'd5823700b3'] } ]},
 { id: 'g05', track: 'Obstetrics & Gynaecology', title: 'Gynaecology: infertility, contraception & endometriosis', items: [
-  { t: 'Infertility (Part 1)', u: ['4226e4760f', 'df9a77cb2e'] },
-  { t: 'Infertility (Part 2)', u: ['dd231caf1d'] },
+  { t: 'Infertility', u: ['4226e4760f', 'df9a77cb2e', 'dd231caf1d'] },
   { t: 'Assisted reproduction', u: ['164327e2fc'] },
   { t: 'Family planning (contraception)', u: ['9f31223b0a', 'f924c30f48'] },
   { t: 'Endometriosis', u: ['96b0789b02'] },
   { t: 'Pelvic pain', u: ['51fe0d5484', '5d179c9951'] } ]},
 { id: 'o05', track: 'Obstetrics & Gynaecology', title: 'Obstetrics: hypertensive disorders of pregnancy', items: [
-  { t: 'Hypertensive disorders of pregnancy', u: ['f68710b82d', 'c94c437099', '6d21fec980'] },
-  { t: 'Clinical management of hypertension in pregnancy (practical)', u: ['3b6e6a4ba7', '790e4daa04'] },
+  { t: 'Hypertensive disorders of pregnancy (incl. clinical management)', u: ['f68710b82d', 'c94c437099', '6d21fec980', '3b6e6a4ba7', '790e4daa04'] },
   { t: 'Eclampsia & its management', u: ['e336a753de', '856e92dd8f'] } ]},
 { id: 'g06', track: 'Obstetrics & Gynaecology', title: 'Gynaecology: benign conditions', items: [
-  { t: 'Diseases of the vulva (Part 1)', u: ['9e13dd14c9'] },
-  { t: 'Diseases of the vulva (Part 2) & benign vaginal conditions', u: ['473849c128', '54a8375189'] },
+  { t: 'Diseases of the vulva & benign vaginal conditions', u: ['9e13dd14c9', '473849c128', '54a8375189'] },
   { t: 'Benign diseases of the cervix & uterus (fibroids)', u: ['cc1f8631df'] },
   { t: 'Pelvic mass (practical)', u: ['3121bc65f8', 'b9a52f004e'] } ]},
 { id: 'o06', track: 'Obstetrics & Gynaecology', title: 'Obstetrics: medical disorders in pregnancy', items: [
@@ -320,13 +312,43 @@ chapters: [
 { id: 'g09', track: 'Obstetrics & Gynaecology', title: 'Gynaecology: operative procedures', items: [
   { t: 'Operative gynaecology', u: ['077d76a40d', '776711c08c'] },
   { t: 'Laparoscopy & hysteroscopy', u: ['41db2d41ec', '9090f7deff'] } ]},
+{ id: 'oc2', track: 'Obstetrics & Gynaecology', title: 'Ob/Gyn practical exam: instruments, slides & OSCE', items: [
+  { t: 'Ob/Gyn instruments & contraceptive devices', u: ['5781c4e0ae', '4886b3d544', 'a94e0dfb6b', '45fae86fc8', '841d7fa101', 'f99f926961', '8c2a9f5100', '9c8eb14486', '707f987fc8', '159432bd41'] },
+  { t: 'OSCE picture slides (with answers)', u: ['5f4b7887f1', '5ac94822be', 'de9fcfec47', '50d3fdeea2', 'd1c7dfacc0', '82af51f430'] },
+  { t: 'OSCE questions (Baghdad & others)', u: ['a5792dabd5', '3b6bbd710c', '76d1e78644', 'e5b3132040', '1bc6267678'] } ]},
 { id: 'o09', track: 'Obstetrics & Gynaecology', title: 'Genetics, violence & final Ob/Gyn review', items: [
   { t: 'Clinical genetics & genetic counselling', u: ['bd9c161a95', 'a7810448d0', '1cfbe90a9e'] },
   { t: 'Family & intimate partner violence, sexual assault', u: ['90db12f91f', 'edfb023db6'] },
-  { t: 'Clinical notes & important numbers in Ob/Gyn', u: ['4f59ec8fe8', '62e444928a'] } ]}
+  { t: 'Clinical notes & important numbers in Ob/Gyn', u: ['4f59ec8fe8', '62e444928a', '7bef72d2c4'] } ]}
 ],
 // Large compendiums and question banks: kept in the Library for reference, not scheduled as daily lectures.
 references: [
+  { t: 'Mini Gyn/Ob review book', u: ['e346fb4b63'] },
+  { t: '100 long cases (Ob/Gyn, surgery, medicine, paediatrics)', u: ['22d2c6ccca'] },
+  { t: 'Ob/Gyn students\' exam experiences (تجارب الطلاب)', u: ['700e89d39c'] },
+  { t: 'Ob/Gyn students\' exam experiences (تجارب)', u: ['4b617dcecd'] },
+  { t: 'Ob/Gyn revision sessions (سشنات 2)', u: ['1a38bd409f'] },
+  { t: 'Ob/Gyn revision sessions (سشنات 3)', u: ['7ddf28ca9a'] },
+  { t: 'Ob/Gyn past exam file: All Ob/Gyn MCQs 2011 (second collection)', u: ['810c377854'] },
+  { t: 'Ob/Gyn past exam file: Essay (2017, 2018, 2019)', u: ['0327dcb19c'] },
+  { t: 'Ob/Gyn past exam file: Essay questions', u: ['0d759f2bab'] },
+  { t: 'Ob/Gyn past exam file: MCQ 2019', u: ['fc74be05e4'] },
+  { t: 'Ob/Gyn past exam file: MCQ revision', u: ['57501f06a7'] },
+  { t: 'Ob/Gyn past exam file: MCQ 20', u: ['513d26079d'] },
+  { t: 'Ob/Gyn past exam file: MCQ & essay (2020)', u: ['6abeb7f2d9'] },
+  { t: 'Ob/Gyn past exam file: Ob/Gyn exam 2020 (Baghdad)', u: ['9eab8d1f9e'] },
+  { t: 'Ob/Gyn past exam file: Ob/Gyn MCQ (Baghdad)', u: ['57c65726d7'] },
+  { t: 'Ob/Gyn past exam file: أسئلة 1', u: ['7565be318c'] },
+  { t: 'Ob/Gyn past exam file: أسئلة سنوات (جامعة بغداد)', u: ['71bdc80692'] },
+  { t: 'Ob/Gyn past exam file: أسئلة سنوات (جامعة بغداد) 1', u: ['bba48bc57a'] },
+  { t: 'Ob/Gyn past exam file: أسئلة سنوات 3', u: ['09ee071fc3'] },
+  { t: 'Ob/Gyn past exam file: أسئلة سنوات سابقة', u: ['0128a76f49'] },
+  { t: 'Ob/Gyn past exam file: أسئلة سنوات (unknown source)', u: ['3852f059de'] },
+  { t: 'Ob/Gyn past exam file: أسئلة سنوات مع التصحيح', u: ['34da62d730'] },
+  { t: 'Ob/Gyn past exam file: أسئلة سنوات 1', u: ['79e0ebb7e7'] },
+  { t: 'Ob/Gyn past exam file: أسئلة مهمة + أسئلة سنوات سابقة', u: ['dcb85b717c'] },
+  { t: 'Ob/Gyn past exam file: أسئلة مهمة + أسئلة سنوات (equivalency students)', u: ['525c2c26f6'] },
+  { t: 'Ob/Gyn past exam file: حل أسئلة سنوات جامعة بغداد', u: ['99152bdeb4'] },
   { t: 'Primary Trauma Care (PTC) manual', u: ['4b9469aca2'] },
   { t: 'Surgical examination book (Baghdad)', u: ['bf21b23596'] },
   { t: 'Urology module', u: ['314d456cbd'] },

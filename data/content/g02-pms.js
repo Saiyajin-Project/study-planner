@@ -1,0 +1,112 @@
+STUDY_CONTENT.add({
+units: ['52324dce4c', '701aadacf4'],
+title: 'Premenstrual syndrome, PMDD, dysmenorrhoea & other cycle-related disorders',
+verified: '2026-12-02',
+guidelines: ['RCOG Green-top Guideline 48, Management of premenstrual syndrome (2016)', 'DSM-5-TR: premenstrual dysphoric disorder', 'ACOG Clinical Consensus No. 7, Management of premenstrual disorders (2023)', 'ACOG Committee Opinion 760, Dysmenorrhea and endometriosis in the adolescent (2018)'],
+sources: ['Lecture: Lec. 1 - Premenstrual syndrome.pdf (6 p; also covers primary and secondary dysmenorrhoea)', 'Note: Menstrual cycle abnormality (Note).pdf (26 slides: PMS/PMDD, menstrual migraine, catamenial epilepsy, premenstrual asthma, diabetes; 7 pages read visually)'],
+lecture: [
+ { h: '1. Definition and epidemiology', html: `
+  <p>Premenstrual syndrome (PMS) is defined by <b>timing</b>, not by the type of symptom. The same symptoms (low mood, irritability, bloating) can come from many causes; what makes them PMS is that they appear after ovulation, in the luteal phase, and disappear by the end of the period, leaving a symptom-free week. Mild premenstrual symptoms are almost universal; the diagnosis is made when they disrupt life.</p>
+  <p><b>PMS:</b> recurrent psychological and/or physical symptoms occurring specifically in the <b>luteal phase</b> and resolving by the end of menstruation, with a symptom-free week in the follicular phase. About <b>80 %</b> of ovulating women have some premenstrual symptoms; in <b>≈ 5 %</b> they seriously disrupt daily life (severe PMS / <b>premenstrual dysphoric disorder, PMDD</b>, 3–8 %).</p>
+  <ul><li><b>Psychological:</b> depression, irritability, anxiety, tension, mood swings, feeling out of control, poor concentration, insomnia, appetite change.</li>
+  <li><b>Physical:</b> bloating, breast tenderness (mastalgia), headache, oedema, weight gain, fatigue.</li></ul>
+  <p class="kt"><b>Key Takeaway:</b> PMS = luteal-phase symptoms that clear by the end of menses with a symptom-free week. ~80 % have some symptoms; ~5 % severe; PMDD 3–8 %.</p>` },
+ { h: '2. Aetiology', html: `
+  <p>Hormone levels are normal in PMS. The problem is the <b>brain's response</b> to the normal rise and fall of progesterone after ovulation: its metabolite allopregnanolone acts on gamma-aminobutyric acid type A (GABA-A) receptors, and serotonin signalling is disturbed in susceptible women. This explains the treatments: stop ovulation (no progesterone cycle) or boost serotonin with selective serotonin reuptake inhibitors (SSRIs).</p>
+  <ul><li>Not a hormone deficiency: hormone levels are normal. Women are <b>abnormally sensitive to normal cyclical progesterone</b> (and its metabolite allopregnanolone acting on GABA-A receptors), linked to <b>serotonin dysregulation</b>.</li>
+  <li>Oestrogen increases serotonin receptors and synthesis (mood, sleep, sexual activity). Genetic, environmental and psychological factors contribute.</li>
+  <li>No PMS without ovulation: symptoms disappear in pregnancy, after menopause and with ovarian suppression.</li></ul>
+  <p class="kt"><b>Key Takeaway:</b> PMS is abnormal sensitivity to normal progesterone (via allopregnanolone and serotonin). No ovulation, no PMS: so suppress ovulation or use SSRIs.</p>` },
+ { h: '3. Diagnosis', html: `
+  <p>Because there is no test, the diagnosis rests on proving the <b>cyclical pattern</b>. A prospective diary over at least two cycles separates true PMS from a continuous mood disorder that worsens before periods. Suppressing the ovaries with a gonadotrophin-releasing hormone (GnRH) agonist is a diagnostic test as well as a treatment: if symptoms vanish, they were driven by the ovarian cycle.</p>
+  <ul><li>No objective test. <b>Prospective symptom diary for ≥ 2 cycles</b> (e.g. Daily Record of Severity of Problems) confirms the cyclical timing.</li>
+  <li>Symptoms must <b>impair functioning or relationships</b>, resolve with menses and <b>not be an exacerbation of another disorder</b> (depression, anxiety, thyroid disease, perimenopause — premenstrual exacerbation is a separate category).</li>
+  <li><b>PMDD (DSM-5):</b> ≥ 5 symptoms in most cycles, at least one core mood symptom (marked affective lability, irritability/anger, depressed mood, anxiety/tension) plus others (decreased interest, poor concentration, fatigue, appetite change, sleep change, feeling overwhelmed, physical symptoms).</li>
+  <li><b>PMS vs PMDD vs major depression:</b> PMS — mainly physical ± mild mood symptoms, cyclical; PMDD — predominant mood symptoms with marked social impairment, cyclical; major depression — persists daily without menstrual relation (may worsen premenstrually and can coexist with PMDD: treat both). Symptoms occur only in ovulatory cycles and worsen when luteal oestradiol is higher.</li>
+  <li><b>GnRH agonist trial</b> for 3 months can confirm the diagnosis (symptoms resolve with ovarian suppression) before considering surgery.</li></ul>
+  <p class="kt"><b>Key Takeaway:</b> Diagnose with a prospective diary for ≥ 2 cycles. PMDD = ≥ 5 symptoms with at least one core mood symptom and marked impairment. Continuous symptoms = depression or anxiety. A 3-month GnRH trial confirms before surgery.</p>` },
+ { h: '4. Treatment (RCOG stepwise)', html: `
+  <p>The Royal College of Obstetricians and Gynaecologists (RCOG) ladder moves from simple to radical. Each step either corrects the brain's response (lifestyle, cognitive behavioural therapy (CBT), SSRIs) or removes the trigger by stopping ovulation, first gently (continuous pill, oestradiol patches) and finally permanently (removing the ovaries). Whenever oestrogen is given to a woman with a uterus, a progestogen must protect the endometrium.</p>
+  <table><tr><th>Line</th><th>Treatment</th></tr>
+  <tr><td>First</td><td><b>Lifestyle</b>: exercise, stress reduction, <span class="tag new">NEW</span> <b>CBT</b> (routinely considered), diet; vitamin B6 (≤ 100 mg/day); <b>combined pill</b> — ideally a new-generation (drospirenone) pill taken <b>continuously</b> or with a short pill-free interval; <b>SSRI</b> (e.g. fluoxetine 20 mg or sertraline) continuously or in the luteal phase only (works within days in PMS)</td></tr>
+  <tr><td>Second</td><td><b>Transdermal oestradiol</b> (100 µg patch or gel) to suppress ovulation, with progestogen protection (micronised progesterone/dydrogesterone 10–12 days, or <b>LNG-IUS</b>); higher-dose SSRI continuous or luteal</td></tr>
+  <tr><td>Third</td><td><b>GnRH analogue + add-back HRT</b> (continuous combined HRT or tibolone); limit or add bone protection; DEXA if &gt; 6–12 months</td></tr>
+  <tr><td>Fourth</td><td><b>Total hysterectomy + bilateral salpingo-oophorectomy</b> (after a successful GnRH trial) + HRT — oestrogen alone after hysterectomy (no uterus); if the uterus remains, progestogen is needed to avoid endometrial hyperplasia</td></tr></table>
+  <p><b>Other options in the note:</b> fluoxetine 20–60 mg or sertraline 50–150 mg luteal-phase (improves 50–60 %); calcium carbonate 1200 mg/day; spironolactone 100 mg (bloating, mood); buspirone (anxiety); mild diuretics for bloating; vitamin B6 (mixed results). <b>Ineffective:</b> oral or vaginal progesterone and conventional cyclic COCs (continuous drospirenone pills do help). Cyclical mastalgia: danazol/bromocriptine are effective but have side effects and are rarely used.</p>
+  <p>The lecture places SSRIs in both first and second line: first-line low dose, second-line higher dose. Danazol, spironolactone and evening primrose oil are not recommended routinely; progesterone alone (pessaries) is ineffective.</p>
+  <p class="kt"><b>Key Takeaway:</b> 1st: lifestyle, CBT, continuous drospirenone COC, SSRI (continuous or luteal). 2nd: transdermal oestradiol + progestogen (LNG-IUS). 3rd: GnRH analogue + add-back. 4th: hysterectomy + BSO after a successful GnRH trial. Progesterone alone does not work.</p>` },
+ { h: '5. Primary dysmenorrhoea', html: `
+  <p>Primary dysmenorrhoea needs ovulation: after ovulation, progesterone primes the endometrium, and when progesterone falls at menstruation the endometrium releases large amounts of <b>prostaglandins (PGF2α, PGE2)</b>. These make the myometrium contract hard and often, compressing its own blood vessels, so the muscle becomes ischaemic and painful, like angina of the uterus. Prostaglandins entering the circulation cause nausea, vomiting and diarrhoea. This is why non-steroidal anti-inflammatory drugs (NSAIDs) and ovulation suppression both work.</p>
+  <ul><li>Painful menstruation without pelvic pathology; ~50 % of women (10 % disabling); starts within <b>6–12 months of menarche</b> (needs ovulatory cycles).</li>
+  <li><b>Cause:</b> endometrial <b>prostaglandins (PGF2α, PGE2)</b> released at menstruation → myometrial hypercontractility → reduced blood flow and ischaemia → colicky pain; prostaglandins also cause nausea, vomiting, diarrhoea, headache.</li>
+  <li><b>Pain</b> begins a few hours before or with menstruation, lasts <b>48–72 h</b>, cramping, lower abdomen radiating to the back and inner thighs; <b>pelvic examination normal</b> (not needed in a typical adolescent who is not sexually active).</li>
+  <li><b>Treatment:</b> <b>NSAIDs</b> (ibuprofen, naproxen, mefenamic acid) started at or just before onset — first line; <b>hormonal contraception</b> (COC, including continuous; LNG-IUS, implant, injectable); heat patches, exercise, TENS. Resistant cases → <b>laparoscopy</b> to exclude endometriosis. The lecture's older options (high-dose progestogens, tocolytics, presacral neurectomy, uterosacral nerve ablation) are rarely used; LUNA is <b>no longer recommended</b> (no benefit).</li></ul>
+  <p class="kt"><b>Key Takeaway:</b> Starts 6–12 months after menarche, lasts 48–72 h, normal examination. Prostaglandins → hypercontractility → ischaemia. NSAIDs first, then hormonal contraception; laparoscopy if resistant (endometriosis).</p>` },
+ { h: '6. Secondary dysmenorrhoea', html: `
+  <p>Secondary dysmenorrhoea is pain caused by a <b>pelvic disease</b>, so it behaves differently: it starts later in life, often extends beyond the period, and comes with other clues (deep dyspareunia, abnormal bleeding, infertility, a tender or bulky uterus). The aim is to find and treat the disease.</p>
+  <ul><li>Pain due to pelvic pathology; usually later onset (30s–40s), not confined to menses (begins before, persists after), with dyspareunia, abnormal bleeding or infertility.</li>
+  <li><b>Causes:</b> <b>endometriosis</b> and <b>adenomyosis</b> (premenstrual/continuous pain, deep dyspareunia, premenstrual spotting, bulky tender uterus in adenomyosis), <b>PID</b> (pain extending with each cycle, intermenstrual bleeding, tenderness), fibroids, copper IUD, pelvic congestion (dull ache worse premenstrually), cervical stenosis/haematometra, Müllerian anomalies with obstruction (adolescents).</li>
+  <li><b>Investigate</b> (examination, STI swabs, ultrasound, laparoscopy) and treat the cause; the primary-dysmenorrhoea treatments often help.</li></ul>
+  <p class="kt"><b>Key Takeaway:</b> Later onset, pain beyond menses, dyspareunia, abnormal bleeding → secondary: endometriosis, adenomyosis, PID, fibroids, IUD, obstruction. Investigate (swabs, ultrasound, laparoscopy).</p>` }
+,
+ { h: '7. Other menstrual-cycle-influenced disorders', html: `
+  <p>The fall in oestrogen and progesterone around menstruation affects the brain and other organs. Falling oestrogen triggers migraine; falling progesterone (a natural anticonvulsant) lowers the seizure threshold. Keeping hormone levels steady (continuous contraception, perimenstrual oestrogen or progestogen) or giving short-term preventive drugs around the period treats these conditions.</p>
+  <ul><li><b>Menstrual migraine:</b> migraine is 2–3 × commoner in women; ~60 % link attacks to menses and 7 % have attacks only from 2 days before to 3 days after onset (pure menstrual migraine) — usually <b>without aura</b>, longer and more resistant. Trigger: <b>oestrogen withdrawal</b>. Treatment: triptans, NSAIDs; short-term prophylaxis (NSAID or frovatriptan/naratriptan) from 2 days before to 3 days after menses; perimenstrual transdermal oestradiol; continuous/extended hormonal contraception. <span class="tag new">NEW</span> Combined (oestrogen-containing) contraception is <b>contraindicated in migraine with aura</b> (stroke risk, UKMEC 4).</li>
+  <li><b>Catamenial epilepsy:</b> ~70 % of women with epilepsy report premenstrual worsening; ~14 % have seizures only perimenstrually. Mechanisms: fall in the anticonvulsant progesterone (progesterone:oestradiol ratio) and lower anticonvulsant levels. Treatment: optimise anti-seizure drugs, intermittent perimenstrual clobazam; progestogens (DMPA, progesterone lozenges), GnRH agonists in intractable cases. (Enzyme-inducing anti-epileptics reduce the efficacy of the pill and implant.)</li>
+  <li><b>Premenstrual asthma</b> (8–40 % of female asthmatics): adjust inhaled steroids/leukotriene antagonists around menses.</li>
+  <li><b>Diabetes:</b> glycaemic control often worsens premenstrually; monitor and adjust insulin. Other conditions that flare premenstrually: irritable bowel syndrome, rheumatoid arthritis.</li></ul>
+  <p class="kt"><b>Key Takeaway:</b> Menstrual migraine = oestrogen withdrawal (perimenstrual triptan/NSAID, steady hormones); combined pill contraindicated in migraine with aura. Catamenial epilepsy = progesterone fall (perimenstrual clobazam, progestogens).</p>` },
+ { h: '8. How not to mix this up', html: `
+  <table class="mix"><tr><th>Item</th><th>What makes it different</th></tr>
+  <tr><td>PMS vs PMDD</td><td>PMS: physical ± mild mood symptoms. PMDD: ≥ 5 symptoms, core mood symptom, marked impairment (DSM-5).</td></tr>
+  <tr><td>PMDD vs depression</td><td>PMDD: symptom-free follicular week. Depression: present all month (may worsen premenstrually).</td></tr>
+  <tr><td>Primary vs secondary dysmenorrhoea</td><td>Primary: soon after menarche, with menses only, normal pelvis. Secondary: later onset, beyond menses, pelvic disease.</td></tr>
+  <tr><td>Endometriosis vs adenomyosis</td><td>Endometriosis: deep dyspareunia, dyschezia, nodules. Adenomyosis: heavy painful periods, bulky tender uterus, older parous women.</td></tr>
+  <tr><td>Menstrual migraine vs migraine with aura</td><td>Menstrual: usually without aura, oestrogen withdrawal. With aura: combined pill contraindicated.</td></tr></table>
+  <p class="kt"><b>Key Takeaway:</b> Timing defines PMS (luteal, symptom-free follicular week); prostaglandins define primary dysmenorrhoea; pathology defines secondary.</p>` },
+ { h: '9. Key abbreviations', html: `
+  <dl class="abbr"><dt>PMS</dt><dd>premenstrual syndrome</dd><dt>PMDD</dt><dd>premenstrual dysphoric disorder</dd><dt>GABA-A</dt><dd>gamma-aminobutyric acid type A receptor</dd><dt>DSM-5</dt><dd>Diagnostic and Statistical Manual of Mental Disorders, 5th edition</dd><dt>GnRH</dt><dd>gonadotrophin-releasing hormone</dd><dt>RCOG</dt><dd>Royal College of Obstetricians and Gynaecologists</dd><dt>CBT</dt><dd>cognitive behavioural therapy</dd><dt>SSRI</dt><dd>selective serotonin reuptake inhibitor</dd><dt>COC</dt><dd>combined oral contraceptive</dd><dt>LNG-IUS</dt><dd>levonorgestrel intrauterine system</dd><dt>HRT</dt><dd>hormone replacement therapy</dd><dt>DEXA</dt><dd>dual-energy X-ray absorptiometry (bone density)</dd><dt>BSO</dt><dd>bilateral salpingo-oophorectomy</dd><dt>PGF2α / PGE2</dt><dd>prostaglandin F2-alpha / E2</dd><dt>NSAIDs</dt><dd>non-steroidal anti-inflammatory drugs</dd><dt>TENS</dt><dd>transcutaneous electrical nerve stimulation</dd><dt>LUNA</dt><dd>laparoscopic uterosacral nerve ablation</dd><dt>PID</dt><dd>pelvic inflammatory disease</dd><dt>STI</dt><dd>sexually transmitted infection</dd><dt>IUD</dt><dd>intrauterine device</dd><dt>UKMEC</dt><dd>UK Medical Eligibility Criteria for contraceptive use</dd><dt>DMPA</dt><dd>depot medroxyprogesterone acetate</dd></dl>` }
+],
+summary: [
+ { h: 'Key points', points: ['PMS: luteal symptoms, symptom-free follicular week; diary for ≥ 2 cycles', 'Cause: abnormal sensitivity to normal progesterone + serotonin', 'Steps: lifestyle/CBT, COC (continuous), SSRI → oestradiol patch + progestogen/LNG-IUS → GnRH + add-back → TAH + BSO + HRT', 'GnRH trial before surgery', 'Primary dysmenorrhoea: prostaglandins, within 1 year of menarche, NSAIDs + hormonal contraception', 'Secondary: endometriosis, adenomyosis, PID, fibroids, IUD', 'Menstrual migraine: oestrogen withdrawal, no aura; no combined pill with aura', 'Catamenial epilepsy: progesterone fall; perimenstrual clobazam/progestogens'] }
+],
+updates: [
+ { text: 'CBT is part of first-line management of PMS.', ref: 'RCOG GTG 48 (2016)' },
+ { text: 'After hysterectomy + BSO, HRT is oestrogen alone (no progestogen needed without a uterus); the lecture\'s combined explanation applies only when the uterus is retained.', ref: 'RCOG GTG 48' },
+ { text: 'Presacral neurectomy/LUNA for dysmenorrhoea is not recommended (no benefit for LUNA).', ref: 'NICE IPG 234; ESHRE endometriosis 2022' },
+ { text: 'PMDD has defined DSM-5 criteria; luteal-phase or continuous SSRIs are effective.', ref: 'ACOG 2023' }
+],
+flashcards: [
+ { q: 'Define PMS.', a: 'Recurrent luteal-phase psychological/physical symptoms resolving by the end of menses, impairing function' },
+ { q: 'Proportion with severe PMS/PMDD?', a: 'About 3–8 % (≤ 5 % in the lecture)' },
+ { q: 'How is PMS diagnosed?', a: 'Prospective symptom diary for ≥ 2 cycles' },
+ { q: 'Mechanism of PMS?', a: 'Abnormal sensitivity to normal progesterone; serotonin dysregulation' },
+ { q: 'Why do symptoms disappear in pregnancy/menopause?', a: 'No ovulatory cycling' },
+ { q: 'First-line drug options for PMS?', a: 'Continuous drospirenone COC; SSRI (continuous or luteal)' },
+ { q: 'Second-line hormonal treatment?', a: 'Transdermal oestradiol + progestogen (or LNG-IUS)' },
+ { q: 'Third-line treatment?', a: 'GnRH analogue with add-back HRT' },
+ { q: 'Why add-back with GnRH analogues?', a: 'Prevent bone loss and menopausal symptoms' },
+ { q: 'Last-resort treatment?', a: 'TAH + BSO + HRT after successful GnRH trial' },
+ { q: 'Onset of primary dysmenorrhoea?', a: 'Within 6–12 months of menarche (ovulatory cycles)' },
+ { q: 'Mediators of primary dysmenorrhoea?', a: 'PGF2α and PGE2' },
+ { q: 'First-line treatment of primary dysmenorrhoea?', a: 'NSAIDs (start at onset) ± hormonal contraception' },
+ { q: 'Secondary dysmenorrhoea causes?', a: 'Endometriosis, adenomyosis, PID, fibroids, copper IUD, pelvic congestion, cervical stenosis' },
+ { q: 'Resistant dysmenorrhoea in a teenager needs?', a: 'Consider laparoscopy for endometriosis' },
+ { q: 'PMDD vs major depression?', a: 'PMDD is cyclical (luteal only); MDD persists daily without menstrual relation' },
+ { q: 'Treatments shown ineffective for PMS?', a: 'Progesterone (oral/vaginal), conventional cyclic COCs' },
+ { q: 'Trigger of menstrual migraine?', a: 'Oestrogen withdrawal' },
+ { q: 'Contraception contraindicated in migraine with aura?', a: 'Combined (oestrogen-containing) methods — UKMEC 4' },
+ { q: 'Mechanism of catamenial epilepsy?', a: 'Premenstrual fall in progesterone (anticonvulsant) and lower drug levels' }
+],
+mcqs: [
+ { q: 'A 28-year-old has irritability, bloating and breast pain in the week before menses that impair work. Best first step?', options: ['Start GnRH agonist', 'Symptom diary for two cycles', 'Hysterectomy', 'Progesterone pessaries'], answer: 1, explain: ['Third line', 'Confirms cyclical pattern', 'Last resort', 'Ineffective'], ref: 'RCOG GTG 48' },
+ { q: 'Confirmed severe PMS, no contraception wish, prefers non-hormonal drug. Choice?', options: ['Fluoxetine continuous or luteal phase', 'Danazol', 'Spironolactone', 'Oral progesterone'], answer: 0, explain: ['First-line SSRI', 'Not recommended', 'Not routine', 'Ineffective'], ref: 'RCOG GTG 48' },
+ { q: 'A woman with severe PMS improved completely on a 3-month GnRH trial and requests a definitive operation. Appropriate?', options: ['Hysterectomy, ovaries conserved', 'TAH + BSO, then oestrogen-only HRT', 'Endometrial ablation', 'Presacral neurectomy'], answer: 1, explain: ['Cycling ovaries continue PMS', 'Removes the ovarian cycle; no uterus → oestrogen alone', 'Does not stop ovulation', 'Not for PMS'], ref: 'RCOG GTG 48' },
+ { q: 'A 15-year-old has cramping pain for the first 2 days of each period since age 14, with nausea; examination normal. Best treatment?', options: ['Laparoscopy', 'NSAID started at onset of pain', 'Hysteroscopy', 'Antibiotics'], answer: 1, explain: ['Only if resistant', 'Primary dysmenorrhoea', 'Not indicated', 'No infection'], ref: 'ACOG CO 760' },
+ { q: 'A 38-year-old has progressively worsening pain starting days before menses with deep dyspareunia and a bulky tender uterus. Most likely?', options: ['Primary dysmenorrhoea', 'Adenomyosis', 'PMS', 'Mittelschmerz'], answer: 1, explain: ['Begins in adolescence', 'Secondary dysmenorrhoea, bulky uterus', 'Not pain-predominant', 'Mid-cycle'], ref: 'Lecture' },
+ { q: 'Why is add-back HRT given with a GnRH analogue for PMS?', options: ['To stop bleeding', 'To prevent bone loss and menopausal symptoms', 'To induce ovulation', 'To treat endometriosis'], answer: 1, explain: ['Not the reason', 'Hypo-oestrogenic effects', 'Opposite', 'Not the indication'], ref: 'RCOG GTG 48' },
+ { q: 'A 30-year-old has migraine without aura only from 2 days before to day 3 of each period. Short-term prophylaxis?', options: ['Combined pill with 7-day break', 'Perimenstrual NSAID or triptan, or perimenstrual oestradiol gel', 'Hysterectomy', 'Progesterone pessaries'], answer: 1, explain: ['The pill-free week can trigger attacks', 'Recommended perimenstrual prophylaxis', 'Ovaries still cycle; excessive', 'Ineffective'], ref: 'Note; BASH guidance' },
+ { q: 'A woman with epilepsy has seizures clustering around menses. Mechanism?', options: ['Rising oestrogen only', 'Premenstrual fall in progesterone and anticonvulsant levels', 'High prolactin', 'Hypoglycaemia'], answer: 1, explain: ['Not the key', 'Progesterone is anticonvulsant', 'No', 'No'], ref: 'Note' },
+ { q: 'Which statement about PMS is true?', options: ['Progesterone levels are low', 'Symptoms persist through the follicular phase', 'Women are sensitive to normal progesterone levels', 'It occurs in anovulatory cycles'], answer: 2, explain: ['Normal levels', 'Must resolve', 'Correct', 'Needs ovulation'], ref: 'Lecture' }
+]
+});
